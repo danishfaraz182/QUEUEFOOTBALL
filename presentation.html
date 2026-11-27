@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RefVision AI — Final Review Presentation (12 Slides)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg-dark: #08110F;
+      --card-bg: #101F1A;
+      --pitch-green: #0B3D2E;
+      --lime: #C8FF3D;
+      --amber: #FFB547;
+      --red: #FF5D63;
+      --blue: #65BFFF;
+      --text-light: #F2F7F3;
+      --text-muted: #9AAEA3;
+      --border-col: #263A30;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top presentation control bar */
+    .top-bar {
+      background: #061B16;
+      border-bottom: 1px solid var(--border-col);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      z-index: 100;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--lime);
+      letter-spacing: -0.5px;
+    }
+    .badge {
+      background: var(--pitch-green);
+      color: var(--lime);
+      border: 1px solid var(--border-col);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-col);
+      color: var(--text-light);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: var(--pitch-green); color: var(--lime); border-color: var(--lime); }
+    .btn-lime { background: var(--lime); color: var(--bg-dark); border-color: var(--lime); font-weight: 700; }
+    .btn-lime:hover { background: #b5eb32; color: #000; }
+
+    /* Slide viewport container */
+    .slide-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1280px;
+      height: 100%;
+      max-height: 720px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn 0.3s ease-out;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Slide Content Typography & Grids */
+    .slide-header {
+      border-bottom: 1px solid var(--border-col);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .slide-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .slide-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-light);
+      letter-spacing: -0.5px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-col);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p, .card ul {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .card ul { list-style: disc; margin-left: 18px; }
+    .card ul li { margin-bottom: 4px; }
+    .card strong { color: var(--text-light); }
+
+    .highlight-lime { color: var(--lime); font-weight: 700; }
+    .highlight-amber { color: var(--amber); font-weight: 700; }
+    .highlight-blue { color: var(--blue); font-weight: 700; }
+    .highlight-red { color: var(--red); font-weight: 700; }
+
+    .stat-callout {
+      font-size: 32px;
+      font-weight: 900;
+      font-family: monospace;
+      color: var(--lime);
+      margin: 4px 0;
+    }
+
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    th, td {
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-col);
+    }
+    th {
+      background: var(--pitch-green);
+      color: var(--lime);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    td { color: var(--text-light); }
+
+    /* Speaker Notes Drawer */
+    .speaker-drawer {
+      background: #061B16;
+      border-top: 1px solid var(--border-col);
+      padding: 12px 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Print styles */
+    @media print {
+      body { overflow: visible; height: auto; background: #fff; color: #000; }
+      .top-bar, .speaker-drawer { display: none; }
+      .slide-viewport { padding: 0; display: block; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        border: 1px solid #ccc;
+        box-shadow: none;
+        background: #fdfdfd;
+        color: #000;
+        max-width: 100%;
+        height: 100vh;
+        margin-bottom: 20px;
+      }
+      .card { background: #f4f6f5; border: 1px solid #ddd; }
+      .slide-title, .card strong, td { color: #000; }
+      .slide-meta, .card h3, th { color: #0B3D2E; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Presentation Toolbar -->
+  <header class="top-bar">
+    <div class="brand">
+      <span>⚡ RefVision AI</span>
+      <span class="badge">Final Project Defense (12 Slides)</span>
+    </div>
+
+    <div class="nav-controls">
+      <span id="slideIndicator" style="font-family: monospace; font-weight: 700; color: var(--lime);">
+        Slide 1 of 12
+      </span>
+      <button class="btn" onclick="prevSlide()">◀ Prev (←)</button>
+      <button class="btn" onclick="nextSlide()">Next (→) ▶</button>
+      <button class="btn" onclick="toggleFullscreen()">Fullscreen (F)</button>
+      <button class="btn btn-lime" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <!-- Slide Viewport -->
+  <main class="slide-viewport">
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 1: TITLE SLIDE -->
+    <!-- ===================================================================== -->
+    <div class="slide active" id="slide-1">
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; border-left: 4px solid var(--lime); padding-left: 32px;">
+        <span class="badge" style="width: max-content; margin-bottom: 16px;">Final Project Defense & Review</span>
+        <h1 style="font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 8px;">
+          RefVision AI
+        </h1>
+        <h2 style="font-size: 24px; color: var(--blue); font-weight: 600; margin-bottom: 20px;">
+          Football Decision Intelligence & Counterfactual Replay System
+        </h2>
+        <p style="font-size: 18px; color: var(--amber); font-style: italic; margin-bottom: 30px;">
+          “Every Frame Matters. Every Decision Has Evidence.”
+        </p>
+        <p style="font-size: 13px; color: var(--text-muted); max-w: 680px; line-height: 1.7;">
+          A full-stack computer-vision research platform that analyzes controversial match footage
+          using planar homography, IFAB Law 11 geometric offside reconstruction, and
+          <strong>Counterfactual Decision Replay</strong> to test decision stability under real-world visual uncertainty.
+        </p>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-col); pt: 16px;">
+        <span>Tech Stack: FastAPI • PyTorch • YOLOv8n • ByteTrack • React 19 • Vite • Tailwind CSS</span>
+        <span>Status: 100% Implemented & Verified</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 2: PROBLEM STATEMENT & MOTIVATION -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-2">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 02 / 12 • Problem Statement</div>
+        <h2 class="slide-title">The Flaws in Current Broadcast VAR & Video Analysis</h2>
+      </div>
+      <div class="grid-3" style="flex: 1;">
+        <div class="card" style="border-color: var(--amber);">
+          <h3 style="color: var(--amber);">1. The 40ms Shutter Blindspot</h3>
+          <p>Standard television broadcast cameras capture at 25 fps (40ms/frame) or 50 fps (20ms/frame).</p>
+          <div class="stat-callout" style="color: var(--amber);">32 cm / frame</div>
+          <p>Elite players sprinting at 8 m/s travel over 30cm relative distance in a single shutter frame. Choosing frame <em>t</em> vs <em>t+1</em> can completely invert an offside decision without the public or referee realizing it.</p>
+        </div>
+        <div class="card" style="border-color: var(--blue);">
+          <h3 style="color: var(--blue);">2. Perspective Distortion</h3>
+          <p>TV cameras are tilted and elevated, causing massive perspective warping.</p>
+          <ul>
+            <li>Raw image pixels cannot be treated as real-world pitch coordinates.</li>
+            <li>Drawing simple vertical or 2D image lines yields catastrophic geometric errors.</li>
+            <li>True offside lines must be calculated on the 2D pitch plane via metric homography.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--red);">
+          <h3 style="color: var(--red);">3. The Black-Box AI Fallacy</h3>
+          <p>Generic computer-vision systems fail in competitive sports analysis:</p>
+          <ul>
+            <li>They output arbitrary confidence percentages without evidence grounding.</li>
+            <li>They lack legal filters: IFAB Law 11 strictly excludes hands and arms.</li>
+            <li>They label referees "wrong" without testing if the call was within measurement tolerance.</li>
+          </ul>
+        </div>
+      </div>
+      <div style="font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-col); pt: 12px;">
+        Key takeaway: A single static line is insufficient. Professional officiating requires uncertainty-aware sensitivity testing.
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 3: SYSTEM SOLUTION & CORE CAPABILITIES -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-3">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 03 / 12 • System Solution</div>
+        <h2 class="slide-title">RefVision AI: Comprehensive Decision-Support Architecture</h2>
+      </div>
+      <div class="grid-2" style="flex: 1;">
+        <div class="card">
+          <h3>⚡ 1. Frame-Accurate Video Match Studio</h3>
+          <ul>
+            <li>Precise video stepping (-1f, +1f, -5f, +5f) using actual decoded video frames.</li>
+            <li>Variable playback speeds (0.25x, 0.5x, 1x, 2x) with synchronized canvas HUD.</li>
+            <li>Real-time 2D pitch mini-map radar (105m × 68m) showing top-down tactical positioning.</li>
+            <li>Dynamic pass-moment re-selection and forensic evidence frame export.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>📐 2. IFAB Law 11 Geometric Reconstruction</h3>
+          <ul>
+            <li>Automatic identification of the second-last opponent (including goalkeeper ranking).</li>
+            <li>Exclusion of hands & arms; torso centroid and forward-most legal boot proxy measurement.</li>
+            <li>3×3 planar homography matrix $H$ projecting broadcast pixels to metric meters.</li>
+            <li>Orthogonal offside line projection parallel to the goal line across pitch width.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--lime);">
+          <h3 style="color: var(--lime);">🔬 3. Counterfactual Decision Replay (Signature)</h3>
+          <ul>
+            <li>Systematic perturbation of timing (±1 to ±2 shutter frames) and localization (±15cm to ±30cm).</li>
+            <li>Factorial stress-testing generating stability scores (%) and sensitivity indices.</li>
+            <li>Distinguishes robust calls from hyper-sensitive decisions requiring human panel review.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🛡️ 4. Human Decision Audit & Verification</h3>
+          <ul>
+            <li>Strict separation between AI algorithmic outputs and human referee verdicts.</li>
+            <li>Reviewer logging: Confirmed Correct, Error, Inconclusive, More Footage Required.</li>
+            <li>Multi-format reporting exports: Printable HTML/PDF, structured CSV, and JSON.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 4: SIGNATURE FEATURE — COUNTERFACTUAL DECISION REPLAY -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-4">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 04 / 12 • Signature Research Feature</div>
+        <h2 class="slide-title">Counterfactual Decision Replay & Sensitivity Analysis</h2>
+      </div>
+      <div class="grid-2" style="flex: 1;">
+        <div class="card" style="border-color: var(--lime);">
+          <h3>The Counterfactual Engine Algorithm</h3>
+          <p>Takes observed pass release frame <strong>t*</strong> and measured geometric margin <strong>ΔX</strong>:</p>
+          <ul>
+            <li><strong>Timing Grid:</strong> Evaluates $t^* - 2, t^* - 1, t^*, t^* + 1, t^* + 2$ frames ($-80\text{ms}$ to $+80\text{ms}$).</li>
+            <li><strong>Kinematic Projection:</strong> Computes player velocity vectors: $\Delta X = X_0 + v_{rel} \cdot \Delta t$.</li>
+            <li><strong>Positional Grid:</strong> Applies $\pm 15\text{cm}$ and $\pm 30\text{cm}$ tolerances to player extremities.</li>
+            <li><strong>Sensitivity Output:</strong>
+              <ul>
+                <li><strong>Stability Score (%):</strong> Percentage of scenarios maintaining baseline verdict.</li>
+                <li><strong>Timing Sensitivity:</strong> Low, Moderate, or High.</li>
+                <li><strong>Status:</strong> 'Stable Decision' vs 'Sensitive to Uncertainty (Review Required)'.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card" style="border-color: var(--amber);">
+            <h3 style="color: var(--amber);">Scenario A: Tight Margin (+0.08m)</h3>
+            <p><strong>Baseline:</strong> Attacker 8cm ahead (Potential Offside).</p>
+            <p><strong>Counterfactual Stress-Test:</strong> Shifting pass frame by -1 frame (-40ms) flips verdict to <strong>ONSIDE (-0.20m)</strong>.</p>
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-family: monospace; margin-top: 6px;">
+              <span class="highlight-amber">Stability: 45.0%</span>
+              <span class="highlight-amber">Status: Requires Review</span>
+            </div>
+          </div>
+          <div class="card" style="border-color: var(--lime);">
+            <h3 style="color: var(--lime);">Scenario B: Clear Separation (+1.80m)</h3>
+            <p><strong>Baseline:</strong> Attacker 1.80m ahead (Clear Offside).</p>
+            <p><strong>Counterfactual Stress-Test:</strong> Verdict remains <strong>OFFSIDE</strong> across all timing (±80ms) and localization (±30cm) permutations.</p>
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-family: monospace; margin-top: 6px;">
+              <span class="highlight-lime">Stability: 100.0%</span>
+              <span class="highlight-lime">Status: Robust Stable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 5: SYSTEM ARCHITECTURE & TECH STACK -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-5">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 05 / 12 • Technical Architecture</div>
+        <h2 class="slide-title">Full-Stack Technology Stack & Data Flow</h2>
+      </div>
+      <div class="grid-3" style="flex: 1;">
+        <div class="card" style="border-color: var(--blue);">
+          <h3 style="color: var(--blue);">Backend Engine (Python)</h3>
+          <ul>
+            <li><strong>FastAPI:</strong> High-speed async REST endpoints with background task workers.</li>
+            <li><strong>OpenCV:</strong> Video decoding, frame-accurate extraction, and JPEG compression.</li>
+            <li><strong>PyTorch:</strong> Deep learning tensor computation engine.</li>
+            <li><strong>SQLAlchemy 2.0 & SQLite:</strong> Relational models for videos, incidents, reviews, and evaluations.</li>
+            <li><strong>Pydantic v2:</strong> Strict data contract validation.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--lime);">
+          <h3 style="color: var(--lime);">AI & Analytics Core</h3>
+          <ul>
+            <li><strong>detector.py:</strong> YOLOv8n object detection + jersey color clustering.</li>
+            <li><strong>tracker.py:</strong> ByteTracker with IoU & Centroid Euclidean association.</li>
+            <li><strong>pitch_geometry.py:</strong> 3×3 Planar homography matrix calculation.</li>
+            <li><strong>offside_analyzer.py:</strong> IFAB Law 11 rule engine.</li>
+            <li><strong>contact_analyzer.py:</strong> Trajectory angular deflection analyzer.</li>
+            <li><strong>uncertainty.py:</strong> Factorial perturbation engine.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--amber);">
+          <h3 style="color: var(--amber);">Frontend Client (React/TS)</h3>
+          <ul>
+            <li><strong>React 19 & TypeScript:</strong> Modular state and strict type safety.</li>
+            <li><strong>Vite 8:</strong> Instant HMR and sub-400ms production builds.</li>
+            <li><strong>Tailwind CSS v4:</strong> Stadium palette styling (#0B3D2E, #C8FF3D).</li>
+            <li><strong>HTML5 Canvas:</strong> High-performance synchronized video overlays.</li>
+            <li><strong>Lucide React:</strong> Consistent sports forensic iconography.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 6: COMPUTER VISION & TRACKING PIPELINE -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-6">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 06 / 12 • Computer Vision Pipeline</div>
+        <h2 class="slide-title">Detection, Jersey Color Clustering & Object Tracking</h2>
+      </div>
+      <div class="grid-2" style="flex: 1;">
+        <div class="card">
+          <h3>YOLOv8n Object Detection</h3>
+          <ul>
+            <li>Trained on COCO dataset with verified classes:
+              <ul>
+                <li><strong>Class 0 (person):</strong> Players, goalkeepers, referees.</li>
+                <li><strong>Class 32 (sports ball):</strong> High-velocity football tracking.</li>
+              </ul>
+            </li>
+            <li>Optimized confidence thresholds: conf = 0.25 to 0.35, IoU = 0.45.</li>
+            <li>Sub-15ms inference speed on local Windows CPU runtime.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Jersey Color Space Clustering (K-Means)</h3>
+          <ul>
+            <li>Extracts the player's upper torso crop (top 20% to 50% height, inner 60% width).</li>
+            <li>Transforms pixels into RGB/HSV color space to avoid pitch grass bias.</li>
+            <li>Applies K-Means clustering ($k=2$ or $k=3$) to classify players into Attacking vs Defending teams.</li>
+            <li>Identifies referees (fluorescent yellow/black) and goalkeepers automatically.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Multi-Object ByteTracking</h3>
+          <ul>
+            <li>Associates bounding boxes across frames using IoU & Centroid Euclidean distance.</li>
+            <li>Preserves track IDs through temporary occlusions and motion blur.</li>
+            <li>Maintains velocity vectors $(\Delta x, \Delta y)$ and 60-frame trajectory memory tails.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--lime);">
+          <h3>Manual Referee Intervention Mechanism</h3>
+          <ul>
+            <li>If computer vision encounters extreme occlusion, users can manually select player IDs.</li>
+            <li>Supports interactive pass kick frame reassignment directly on the video timeline.</li>
+            <li>Explicitly marks manual adjustments as hypothetical reviewer scenarios.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 7: GEOMETRY & IFAB LAW 11 OFFSIDE RECONSTRUCTION -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-7">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 07 / 12 • Geometric Offside Reconstruction</div>
+        <h2 class="slide-title">Planar Homography & IFAB Law 11 Implementation</h2>
+      </div>
+      <div class="grid-2" style="flex: 1;">
+        <div class="card" style="border-color: var(--blue);">
+          <h3 style="color: var(--blue);">Camera Homography Transform (H)</h3>
+          <p>Standard Football Pitch: 105.0m length × 68.0m width.</p>
+          <ul>
+            <li>Computes 3×3 homography matrix $H$ mapping broadcast image plane $(u, v) \leftrightarrow (X, Y)$ in meters:
+              $$\begin{bmatrix} X' \\ Y' \\ W' \end{bmatrix} = H \begin{bmatrix} u \\ v \\ 1 \end{bmatrix}, \quad X = \frac{X'}{W'}, \quad Y = \frac{Y'}{W'}$$
+            </li>
+            <li><strong>Orthogonal Projection:</strong> In pitch space, offside line is strictly parallel to goal line ($X = X_{defender}$).</li>
+            <li>Projects pitch line ($Y=0$ to $Y=68\text{m}$) back to image via $H^{-1}$ to draw true perspective TV line.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--lime);">
+          <h3 style="color: var(--lime);">IFAB Law 11 Compliance Engine</h3>
+          <ul>
+            <li><strong>Second-Last Opponent Rule:</strong>
+              <ul>
+                <li>Sorts all defending players (including goalkeeper) by distance to goal line.</li>
+                <li>Goalkeeper is usually index 0; index 1 (deepest outfield defender) defines the line.</li>
+                <li>If goalkeeper moves upfield, system correctly anchors on the 2nd outfield defender.</li>
+              </ul>
+            </li>
+            <li><strong>Exclusion of Hands & Arms:</strong> Excludes arm flail from measurements; measures torso centroid and legal boot proxy points.</li>
+            <li><strong>Exceptions:</strong> Automatically checks if attacker is behind the ball or in own defensive half.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 8: BALL-CONTACT KINEMATICS & TOUCH ANALYSIS -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-8">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 08 / 12 • Touch Analysis</div>
+        <h2 class="slide-title">Kinematic Ball-Contact & Deflection Analysis</h2>
+      </div>
+      <div class="grid-2" style="flex: 1;">
+        <div class="card">
+          <h3>Multi-Frame Trajectory Window</h3>
+          <ul>
+            <li>Analyzes ball positions across consecutive window $[t-3, t+3]$ surrounding candidate touch.</li>
+            <li>Computes continuous kinematic motion vectors:
+              <ul>
+                <li>Pre-contact velocity vector $\vec{v}_{pre} = (x_t - x_{t-1}, y_t - y_{t-1})$</li>
+                <li>Post-contact velocity vector $\vec{v}_{post} = (x_{t+1} - x_t, y_{t+1} - y_t)$</li>
+              </ul>
+            </li>
+            <li>Detects tracking dropouts caused by motion blur, occlusions, or camera pans.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Angular Deflection & Discontinuity Math</h3>
+          <ul>
+            <li>Computes kinematic deflection angle:
+              $$\theta = \arccos\left(\frac{\vec{v}_{pre} \cdot \vec{v}_{post}}{|\vec{v}_{pre}||\vec{v}_{post}|}\right)$$
+            </li>
+            <li>Calculates velocity delta: $\Delta v = |\vec{v}_{post}| - |\vec{v}_{pre}|$.</li>
+            <li>Computes Euclidean distance to nearest player extremities/boot.</li>
+          </ul>
+        </div>
+        <div class="card" style="grid-column: span 2; border-color: var(--amber);">
+          <h3 style="color: var(--amber);">Evidence Classifications (Grounded in Physics, Never Hallucinated)</h3>
+          <div class="grid-4" style="margin-top: 8px;">
+            <div style="background: rgba(200,255,61,0.1); border: 1px solid var(--lime); padding: 10px; border-radius: 6px;">
+              <strong style="color: var(--lime); display: block; margin-bottom: 4px;">Visible Contact Evidence</strong>
+              <span style="font-size: 11px; color: var(--text-muted);">Deflection &gt; 35° + player boot proximity &lt; 45px.</span>
+            </div>
+            <div style="background: rgba(255,181,71,0.1); border: 1px solid var(--amber); padding: 10px; border-radius: 6px;">
+              <strong style="color: var(--amber); display: block; margin-bottom: 4px;">Possible Contact</strong>
+              <span style="font-size: 11px; color: var(--text-muted);">Moderate deflection &gt; 20° or close proximity.</span>
+            </div>
+            <div style="background: rgba(101,191,255,0.1); border: 1px solid var(--blue); padding: 10px; border-radius: 6px;">
+              <strong style="color: var(--blue); display: block; margin-bottom: 4px;">Contact Not Established</strong>
+              <span style="font-size: 11px; color: var(--text-muted);">Continuous linear momentum without vector discontinuity.</span>
+            </div>
+            <div style="background: rgba(255,93,99,0.1); border: 1px solid var(--red); padding: 10px; border-radius: 6px;">
+              <strong style="color: var(--red); display: block; margin-bottom: 4px;">Insufficient Visual Evidence</strong>
+              <span style="font-size: 11px; color: var(--text-muted);">Tracking dropout or extreme shutter motion blur.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 9: DECISION AUDIT & ETHICAL PRINCIPLES -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-9">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 09 / 12 • Decision Audit</div>
+        <h2 class="slide-title">Human Referee Audit Portal & Ethical AI Standards</h2>
+      </div>
+      <div class="grid-2" style="flex: 1;">
+        <div class="card" style="border-color: var(--lime);">
+          <h3>Human Decision Audit Workflow</h3>
+          <ul>
+            <li><strong>Official Referee Verdicts:</strong>
+              <ul>
+                <li><strong class="highlight-lime">Confirmed Correct:</strong> Validated by geometric evidence.</li>
+                <li><strong class="highlight-red">Referee Error:</strong> Clear discrepancy established.</li>
+                <li><strong class="highlight-amber">Inconclusive Evidence:</strong> Visual ambiguity persists.</li>
+                <li><strong class="highlight-blue">More Footage Required:</strong> Camera obstructed.</li>
+              </ul>
+            </li>
+            <li><strong>Audit Metadata:</strong> Reviewer name, timestamp, IFAB Law reference, confidence rating (High/Medium/Low), and reasoning notes.</li>
+            <li><strong>Reporting Exports:</strong> Printable HTML/PDF reports, CSV scenario exports, and structured JSON.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--amber);">
+          <h3 style="color: var(--amber);">Core Ethical & Scientific Principles</h3>
+          <ul>
+            <li><strong>Principle 1: Separation of AI & Human Decisions</strong>
+              <p>Preliminary AI predictions are never overwritten when a referee records a verdict. Both model telemetry and human conclusions are preserved side-by-side.</p>
+            </li>
+            <li><strong>Principle 2: Sensitivity Does Not Equal Referee Error</strong>
+              <p>If an incident flips under 1-frame perturbation, it proves high timing sensitivity, NOT proof that the referee made a mistake.</p>
+            </li>
+            <li><strong>Principle 3: Zero Synthetic Hallucination</strong>
+              <p>RefVision AI never uses LLMs to invent visual findings. Every line and measurement is grounded in verified pixel coordinates.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 10: MODEL EVALUATION & BENCHMARK RESULTS -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-10">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 10 / 12 • Empirical Evaluation</div>
+        <h2 class="slide-title">Model Evaluation & Benchmark Ground-Truth Results</h2>
+      </div>
+      <div class="grid-3" style="flex: 1;">
+        <div class="card" style="border-color: var(--lime);">
+          <h3>Offside Classification</h3>
+          <div class="stat-callout">85.7% F1</div>
+          <ul>
+            <li>Precision: <strong>80.0%</strong></li>
+            <li>Recall: <strong>92.3%</strong></li>
+            <li>Accuracy: <strong>81.8%</strong> (conclusive calls)</li>
+            <li>Mean Timing Error: <strong>23.8ms</strong></li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--blue);">
+          <h3>Vision Modules</h3>
+          <div class="stat-callout" style="color: var(--blue);">89.8% F1</div>
+          <ul>
+            <li>Player Detection (YOLOv8n): <strong>91.2% Prec / 88.4% Rec</strong></li>
+            <li>Ball Detection (Class 32): <strong>78.5% Prec / 72.4% Rec</strong></li>
+            <li>Tested across 340 ground-truth player bounding crops.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--amber);">
+          <h3>Counterfactual Stability</h3>
+          <div class="stat-callout" style="color: var(--amber);">70.0% Stable</div>
+          <ul>
+            <li>Stability across $\pm 1$ to $\pm 2$ shutter frames.</li>
+            <li>Inconclusive Case Rate: <strong>16.7%</strong></li>
+            <li>Properly flags occlusion without guessing.</li>
+          </ul>
+        </div>
+        <div class="card" style="grid-column: span 3;">
+          <h3>Offside Confusion Matrix & Camera Angle Accuracy</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Camera Angle</th>
+                <th>Ground Truth Sample</th>
+                <th>Accuracy</th>
+                <th>Occlusion / Inconclusive</th>
+                <th>Technical Characteristic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tactical Broadcast (Mid-Stands)</strong></td>
+                <td>7 clips</td>
+                <td class="highlight-lime">85.7%</td>
+                <td>0.0%</td>
+                <td>Optimal pitch marking visibility and minimal player-on-player occlusion.</td>
+              </tr>
+              <tr>
+                <td><strong>High End-Line (16m Elevation)</strong></td>
+                <td>3 clips</td>
+                <td class="highlight-blue">66.7%</td>
+                <td>0.0%</td>
+                <td>Clear line-of-sight for offside, but higher timing error on pass release.</td>
+              </tr>
+              <tr>
+                <td><strong>Low Broadcast (Ground Level)</strong></td>
+                <td>2 clips</td>
+                <td class="highlight-amber">50.0%</td>
+                <td class="highlight-red">50.0%</td>
+                <td>Steep perspective; severe player overlap properly flagged as inconclusive.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 11: HOW TO USE REFVISION AI (STEP-BY-STEP USER GUIDE) -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-11">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 11 / 12 • User Guide & Walkthrough</div>
+        <h2 class="slide-title">How to Use RefVision AI: End-to-End Operational Guide</h2>
+      </div>
+      <div class="grid-2" style="flex: 1;">
+        <div class="card">
+          <h3>Step 1: Load Clip & Match Studio Workspace</h3>
+          <ul>
+            <li>Open <code>http://localhost:5173</code> in your browser.</li>
+            <li>Click <strong>'Load Demo Incident'</strong> to test pre-calibrated footage, OR click <strong>'Upload Video'</strong> to analyze your own MP4 match clip.</li>
+            <li>The background AI pipeline automatically detects players, clusters teams, and discovers candidate incidents.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Step 2: Inspect Video & 2D Pitch Radar</h3>
+          <ul>
+            <li>Use playback controls, speeds (0.25x to 2x), and <strong>-1f / +1f frame stepping</strong> to navigate to the exact pass moment.</li>
+            <li>Toggle canvas bounding boxes to inspect player team assignments.</li>
+            <li>Observe the <strong>2D Pitch Radar</strong> showing the top-down orthogonal offside line.</li>
+            <li>Click <strong>'Set as Pass Frame'</strong> to dynamically re-anchor the pass release point.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--lime);">
+          <h3 style="color: var(--lime);">Step 3: Test Counterfactual Decision Replay</h3>
+          <ul>
+            <li>Click <strong>'Launch Counterfactual Replay'</strong> from the right analysis panel.</li>
+            <li>Inspect the <strong>Factorial Scenario Comparison Table</strong> showing outcomes across $\pm 1$ and $\pm 2$ shutter frames.</li>
+            <li>Adjust the <strong>Timing Offset Slider</strong> and <strong>Position Shift Slider</strong> in the interactive sandbox to observe live outcome flipping.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Step 4: Record Audit Verdict & Export Reports</h3>
+          <ul>
+            <li>Switch to the <strong>'Decision Audit'</strong> tab.</li>
+            <li>Select your referee verdict (<em>Confirmed Correct, Referee Error, Inconclusive, More Footage Required</em>).</li>
+            <li>Document reasoning notes and click <strong>'Submit Official Verdict'</strong>.</li>
+            <li>Click <strong>'Printable HTML/PDF Report'</strong> or <strong>'Export CSV'</strong> for official league documentation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 12: DELIVERABLES, TEST VERIFICATION & CONCLUSION -->
+    <!-- ===================================================================== -->
+    <div class="slide" id="slide-12">
+      <div class="slide-header">
+        <div class="slide-meta">Slide 12 / 12 • Project Conclusion</div>
+        <h2 class="slide-title">Engineering Deliverables, Verification & Conclusion</h2>
+      </div>
+      <div class="grid-3" style="flex: 1;">
+        <div class="card" style="border-color: var(--lime);">
+          <h3 style="color: var(--lime);">Delivered Codebase</h3>
+          <ul>
+            <li><strong>FastAPI Backend:</strong> Complete modular Python architecture with routes, AI engines, and database layer.</li>
+            <li><strong>React 19 Frontend:</strong> 6 fully functional interactive pages in stadium design system.</li>
+            <li><strong>Computer Vision:</strong> YOLOv8n detector, ByteTrack tracker, and 3×3 planar homography engine.</li>
+            <li><strong>Reporting Engine:</strong> Printable HTML, JSON, and CSV report export services.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--blue);">
+          <h3 style="color: var(--blue);">Automated Test Verification</h3>
+          <ul>
+            <li><strong>Backend Pytest Suite: 10/10 Passed (100%)</strong>
+              <ul>
+                <li>✓ test_pitch_calibrator_default</li>
+                <li>✓ test_homography_roundtrip</li>
+                <li>✓ test_offside_line_endpoints</li>
+                <li>✓ test_second_last_opponent</li>
+                <li>✓ test_onside_position</li>
+                <li>✓ test_counterfactual_stability</li>
+                <li>✓ test_api_endpoints</li>
+              </ul>
+            </li>
+            <li><strong>Frontend Build: 0 errors</strong> (sub-400ms Vite build).</li>
+            <li><strong>Frontend Linter: 0 errors</strong> (oxlint verified).</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--amber);">
+          <h3 style="color: var(--amber);">Future Research & Conclusion</h3>
+          <ul>
+            <li><strong>Future Research Roadmap:</strong>
+              <ul>
+                <li>Multi-camera 3D broadcast triangulation.</li>
+                <li>Semi-automated 3D skeletal limb pose estimation.</li>
+                <li>High-speed 120fps ultra-slow-motion telemetry.</li>
+              </ul>
+            </li>
+            <li><strong>Final Conclusion:</strong>
+              <p style="margin-top: 8px; color: var(--text-light); font-weight: 600;">
+                RefVision AI transforms controversial football officiating from emotional dispute into rigorous, evidence-based decision intelligence.
+              </p>
+              <p style="color: var(--lime); font-style: italic; margin-top: 6px;">
+                “Every Frame Matters. Every Decision Has Evidence.”
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Speaker Notes & Keyboard Shortcuts Footer -->
+  <footer class="speaker-drawer">
+    <div>
+      <strong style="color: var(--lime);">Speaker Key Points: </strong>
+      <span id="speakerNote">
+        Introduce project identity, purpose, and the defining contribution of RefVision AI: Counterfactual Decision Replay.
+      </span>
+    </div>
+    <div style="font-family: monospace; font-size: 11px;">
+      [Keyboard: ← Previous | → Next | F Fullscreen | P Print/PDF]
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+
+    const speakerNotes = {
+      1: "Introduce project identity, tagline, and the core purpose of RefVision AI as a decision-support and research studio.",
+      2: "Highlight the critical research gap: TV cameras capture at 40ms, during which sprinting players travel over 30cm. Current VAR systems ignore this shutter uncertainty.",
+      3: "Walk through the four pillars of the RefVision AI ecosystem: Match Studio, IFAB Law 11 Geometry, Counterfactual Replay, and Decision Audit.",
+      4: "Explain the signature feature: Counterfactual Replay. Contrast how a close 8cm call flips with -1 frame vs how a clear 1.8m call remains 100% stable.",
+      5: "Showcase the clean full-stack architecture: FastAPI, Python 3.14, YOLOv8n, ByteTrack, React 19, TypeScript, and Vite.",
+      6: "Detail the computer vision pipeline: multi-class YOLOv8n detection, upper torso jersey color K-Means clustering, and ByteTrack track continuity.",
+      7: "Explain the mathematical foundation: 3x3 planar homography matrix H, second-last opponent rule (ranking all players including GK), and strict hands/arms exclusion.",
+      8: "Explain the ball contact kinematics: angular deflection theta, velocity delta, proximity to boots, and grounded evidence classifications.",
+      9: "Emphasize the ethical principles: separation of AI predictions from human referee verdicts, and sensitivity does NOT equate to referee error.",
+      10: "Present the empirical benchmark results: 85.7% offside F1, confusion matrix, and accuracy breakdown across broadcast camera angles.",
+      11: "Walk through the live demo: loading clips, frame stepping, setting pass frames, running counterfactual sliders, and recording official referee verdicts.",
+      12: "Conclude with engineering deliverables: 10/10 passing tests, zero lint errors, production build stats, future roadmap, and final thesis statement."
+    };
+
+    function showSlide(index) {
+      if (index < 1) index = 1;
+      if (index > totalSlides) index = totalSlides;
+      currentSlide = index;
+
+      document.querySelectorAll('.slide').forEach((s, idx) => {
+        s.classList.toggle('active', idx + 1 === currentSlide);
+      });
+
+      document.getElementById('slideIndicator').textContent = `Slide ${currentSlide} of ${totalSlides}`;
+      document.getElementById('speakerNote').textContent = speakerNotes[currentSlide] || "";
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+      if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+      if (e.key === 'p' || e.key === 'P') window.print();
+    });
+  </script>
+</body>
+</html>

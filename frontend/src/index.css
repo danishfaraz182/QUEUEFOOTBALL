@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pitch: #0B3D2E;
+  --color-pitch-deep: #061B16;
+  --color-stadium-dark: #08110F;
+  --color-stadium-card: #101F1A;
+  --color-stadium-surface: #142822;
+  --color-lime-accent: #C8FF3D;
+  --color-var-amber: #FFB547;
+  --color-review-red: #FF5D63;
+  --color-evidence-blue: #65BFFF;
+  --color-stadium-text: #F2F7F3;
+  --color-stadium-muted: #9AAEA3;
+  --color-stadium-border: #263A30;
+  --color-stadium-border-light: #375345;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #08110F;
+  color: #F2F7F3;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbars for analysis panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08110F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263A30;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #375345;
+}
